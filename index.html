@@ -90,6 +90,14 @@ dialog::backdrop{background:rgba(37,30,26,.72)}.in-d{padding:28px clamp(20px,5vw
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SYNNFQQGBX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-SYNNFQQGBX', { allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>
 </head>
 <body>
 <div class="dark">
@@ -466,5 +474,23 @@ document.querySelectorAll("dialog").forEach((d) => {
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
 });
 buildServices(); preview();
+</script>
+<script>
+// Statistika: hansı bölməyə baxılıb, hansı düyməyə basılıb. Ad və doğum tarixi göndərilmir.
+{
+  const hit = (name, data) => { try { gtag("event", name, data); } catch (e) {} };
+  const el = (id) => document.getElementById(id);
+  const click = (id, name) => { const b = el(id); if (b) b.addEventListener("click", () => hit(name)); };
+  click("analyse", "analiz_ac"); click("save", "sekil_saxla");
+  click("wa", "sifaris_whatsapp"); click("ig", "sifaris_instagram");
+  document.querySelectorAll("#reiki a").forEach((a) => a.addEventListener("click", () => hit("reiki_sifaris")));
+  el("form").addEventListener("submit", () => { if (el("stage").dataset.state === "result") hit("matrisa_goster"); });
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((list) => list.forEach((x) => {
+      if (x.isIntersecting) { hit("bolme_baxis", { bolme: x.target.id }); seen.unobserve(x.target); }
+    }), { rootMargin: "-40% 0px -40% 0px" });
+    document.querySelectorAll("section[id]").forEach((x) => seen.observe(x));
+  }
+}
 </script>
 </body></html>
